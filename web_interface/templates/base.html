@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>📡 Wireless Security Arsenal</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <style>
+        body { background: #0a0a0a; color: #00ff41; font-family: 'Courier New', monospace; margin: 0; padding: 0; }
+        .header { background: linear-gradient(45deg, #1a1a1a, #2a2a2a); padding: 20px; border-bottom: 2px solid #00ff41; }
+        .nav { background: #1a1a1a; padding: 10px 0; border-bottom: 1px solid #333; }
+        .nav a { color: #00ff41; text-decoration: none; padding: 10px 20px; display: inline-block; transition: all 0.3s; }
+        .nav a:hover { background: rgba(0,255,65,0.2); }
+        .nav a.active { background: rgba(0,255,65,0.3); border-bottom: 2px solid #00ff41; }
+        .container { padding: 20px; max-width: 1400px; margin: 0 auto; }
+        .card { background: rgba(0,255,65,0.05); border: 1px solid #00ff41; padding: 20px; margin: 15px 0; border-radius: 5px; }
+        .card h3 { color: #00ff41; margin-top: 0; }
+        button { background: #00ff41; color: #0a0a0a; border: none; padding: 10px 20px; margin: 5px; cursor: pointer; border-radius: 3px; font-weight: bold; }
+        button:hover { background: #00cc33; transform: translateY(-1px); }
+        button:disabled { background: #666; cursor: not-allowed; }
+        input, textarea, select { background: #1a1a1a; color: #00ff41; border: 1px solid #00ff41; padding: 8px; border-radius: 3px; }
+        .status-online { color: #00ff41; }
+        .status-offline { color: #ff0080; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .alert { padding: 10px; margin: 10px 0; border-radius: 3px; }
+        .alert-success { background: rgba(0,255,65,0.2); border: 1px solid #00ff41; }
+        .alert-error { background: rgba(255,0,128,0.2); border: 1px solid #ff0080; }
+        .progress { background: #333; height: 20px; border-radius: 10px; overflow: hidden; }
+        .progress-bar { background: #00ff41; height: 100%; transition: width 0.3s; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #333; }
+        th { background: rgba(0,255,65,0.1); }
+        .module-status { display: inline-block; padding: 5px 10px; border-radius: 15px; font-size: 12px; }
+        .module-available { background: rgba(0,255,65,0.3); }
+        .module-unavailable { background: rgba(255,0,128,0.3); }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📡 WIRELESS SECURITY ARSENAL</h1>
+        <p>{% block subtitle %}Advanced Wireless Penetration Testing Platform{% endblock %}</p>
+    </div>
+    
+    <div class="nav">
+        <a href="/" {% if request.endpoint == 'dashboard' %}class="active"{% endif %}>🏠 Dashboard</a>
+        <a href="/wifi" {% if request.endpoint == 'wifi_page' %}class="active"{% endif %}>📶 WiFi Security</a>
+        <a href="/bluetooth" {% if request.endpoint == 'bluetooth_page' %}class="active"{% endif %}>🔵 Bluetooth</a>
+        <a href="/tools" {% if request.endpoint == 'tools_page' %}class="active"{% endif %}>🛠️ Tools</a>
+        <a href="/reports" {% if request.endpoint == 'reports_page' %}class="active"{% endif %}>📊 Reports</a>
+    </div>
+    
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+    
+    <script>
+        const socket = io();
+        
+        socket.on('connect', function() {
+            console.log('Connected to server');
+        });
+        
+        socket.on('disconnect', function() {
+            console.log('Disconnected from server');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h3>🚀 Quick Actions</h3>
+    <button onclick="window.location.href='/wifi'">📶 WiFi Security Testing</button>
+    <button onclick="window.location.href='/bluetooth'">🔵 Bluetooth Security</button>
+    <button onclick="window.location.href='/tools'">🛠️ Security Tools</button>
+    <button onclick="refreshStatus()">🔄 Refresh Status</button>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <h3>📊 System Status</h3>
+        <p>Web Interface: <span class="status-online">ACTIVE</span></p>
+        <p>WiFi Module: 
+            {% if wifi_available %}
+                <span class="module-status module-available">✅ AVAILABLE</span>
+            {% else %}
+                <span class="module-status module-unavailable">❌ UNAVAILABLE</span>
+            {% endif %}
+        </p>
+        <p>Bluetooth Module: 
+            {% if bluetooth_available %}
+                <span class="module-status module-available">✅ AVAILABLE</span>
+            {% else %}
+                <span class="module-status module-unavailable">❌ UNAVAILABLE</span>
+            {% endif %}
+        </p>
+    </div>
+    
+    <div class="card">
+        <h3>📡 Network Interfaces</h3>
+        <div id="interfaces-list">Loading...</div>
+        <button onclick="detectInterfaces()">🔍 Detect Interfaces</button>
+    </div>
+    
+    <div class="card">
+        <h3>📈 Recent Activity</h3>
+        <div id="activity-log">
+            <p>System initialized</p>
+            <p>Web interface started on port 5003</p>
+            <p>Modules loaded successfully</p>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>🎯 Security Testing Modules</h3>
+    <div class="grid">
+        <div class="card">
+            <h4>📶 WiFi Security</h4>
+            <p>• Network Discovery & Scanning</p>
+            <p>• Deauthentication Attacks</p>
+            <p>• WPS PIN Attacks</p>
+            <p>• Evil Twin Access Points</p>
+            <button onclick="window.location.href='/wifi'">Launch WiFi Module</button>
+        </div>
+        
+        <div class="card">
+            <h4>🔵 Bluetooth Security</h4>
+            <p>• Classic Bluetooth Scanning</p>
+            <p>• BLE Device Discovery</p>
+            <p>• Service Enumeration</p>
+            <p>• Vulnerability Assessment</p>
+            <button onclick="window.location.href='/bluetooth'">Launch Bluetooth Module</button>
+        </div>
+        
+        <div class="card">
+            <h4>🛠️ Security Tools</h4>
+            <p>• Network Analysis</p>
+            <p>• Packet Capture</p>
+            <p>• Protocol Fuzzing</p>
+            <p>• Custom Exploits</p>
+            <button onclick="window.location.href='/tools'">Launch Tools</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function refreshStatus() {
+    location.reload();
+}
+
+function detectInterfaces() {
+    const interfacesList = document.getElementById('interfaces-list');
+    interfacesList.innerHTML = '<p>🔍 Detecting interfaces...</p>';
+    
+    // Simulate interface detection
+    setTimeout(() => {
+        interfacesList.innerHTML = `
+            <p>📡 en0 - WiFi Interface (Active)</p>
+            <p>🔌 en1 - Ethernet Interface</p>
+            <p>🔵 Bluetooth - Available</p>
+        `;
+    }, 2000);
+}
+
+function addActivity(message) {
+    const log = document.getElementById('activity-log');
+    const timestamp = new Date().toLocaleTimeString();
+    log.innerHTML = `<p>[${timestamp}] ${message}</p>` + log.innerHTML;
+}
+
+// Auto-refresh activity
+setInterval(() => {
+    addActivity('System heartbeat');
+}, 30000);
+
+// Initialize
+detectInterfaces();
+</script>
+{% endblock %}

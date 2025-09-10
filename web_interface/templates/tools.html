@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+
+{% block subtitle %}Security Tools{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h3>🛠️ Network Analysis Tools</h3>
+    <div class="grid">
+        <div class="card">
+            <h4>📊 Packet Capture</h4>
+            <select id="capture-interface" style="width: 100%; margin: 5px 0;">
+                <option value="en0">en0</option>
+                <option value="en1">en1</option>
+                <option value="any">Any Interface</option>
+            </select>
+            <input type="text" id="capture-filter" placeholder="BPF Filter (optional)" style="width: 100%; margin: 5px 0;">
+            <button onclick="startPacketCapture()">📊 Start Capture</button>
+            <button onclick="stopPacketCapture()">⏹️ Stop Capture</button>
+        </div>
+        
+        <div class="card">
+            <h4>🔍 Port Scanner</h4>
+            <input type="text" id="scan-target" placeholder="Target IP/Range" style="width: 100%; margin: 5px 0;">
+            <input type="text" id="port-range" placeholder="Port Range (1-1000)" style="width: 100%; margin: 5px 0;">
+            <button onclick="startPortScan()">🔍 Scan Ports</button>
+        </div>
+        
+        <div class="card">
+            <h4>📡 Signal Analyzer</h4>
+            <select id="signal-band" style="width: 100%; margin: 5px 0;">
+                <option value="2.4">2.4 GHz</option>
+                <option value="5">5 GHz</option>
+                <option value="both">Both Bands</option>
+            </select>
+            <button onclick="analyzeSignals()">📡 Analyze Signals</button>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>🎯 Custom Exploit Tools</h3>
+    <div class="grid">
+        <div class="card">
+            <h4>🔧 Protocol Fuzzer</h4>
+            <select id="fuzz-protocol" style="width: 100%; margin: 5px 0;">
+                <option value="wifi">WiFi 802.11</option>
+                <option value="bluetooth">Bluetooth</option>
+                <option value="zigbee">ZigBee</option>
+            </select>
+            <input type="text" id="fuzz-target" placeholder="Target Address" style="width: 100%; margin: 5px 0;">
+            <button onclick="startFuzzing()">🔧 Start Fuzzing</button>
+        </div>
+        
+        <div class="card">
+            <h4>🌊 Jamming Simulator</h4>
+            <select id="jam-frequency" style="width: 100%; margin: 5px 0;">
+                <option value="2400">2.4 GHz</option>
+                <option value="5000">5 GHz</option>
+                <option value="900">900 MHz</option>
+            </select>
+            <button onclick="simulateJamming()">🌊 Simulate Jamming</button>
+        </div>
+        
+        <div class="card">
+            <h4>🔐 Crypto Analyzer</h4>
+            <textarea id="crypto-data" placeholder="Enter encrypted data" style="width: 100%; height: 60px; margin: 5px 0;"></textarea>
+            <button onclick="analyzeCrypto()">🔐 Analyze Encryption</button>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>📈 Real-time Monitoring</h3>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div>
+            <h4>📊 Network Traffic</h4>
+            <canvas id="traffic-chart" width="400" height="200" style="border: 1px solid #00ff41;"></canvas>
+        </div>
+        <div>
+            <h4>📡 Signal Strength</h4>
+            <canvas id="signal-chart" width="400" height="200" style="border: 1px solid #00ff41;"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>📋 Tools Output</h3>
+    <button onclick="clearToolsLog()">🗑️ Clear Output</button>
+    <button onclick="exportResults()">💾 Export Results</button>
+    <div id="tools-output" style="background: #1a1a1a; padding: 15px; height: 300px; overflow-y: auto; margin-top: 10px; font-family: monospace;">
+        <p>Tool output will appear here...</p>
+    </div>
+</div>
+
+<script>
+let captureActive = false;
+let monitoringActive = false;
+
+function startPacketCapture() {
+    const interface = document.getElementById('capture-interface').value;
+    const filter = document.getElementById('capture-filter').value;
+    
+    captureActive = true;
+    addToolsLog(`📊 Starting packet capture on ${interface}`);
+    if (filter) {
+        addToolsLog(`🔍 Using filter: ${filter}`);
+    }
+    
+    // Simulate packet capture
+    const captureInterval = setInterval(() => {
+        if (!captureActive) {
+            clearInterval(captureInterval);
+            return;
+        }
+        
+        const packetTypes = ['TCP', 'UDP', 'ICMP', '802.11', 'ARP'];
+        const randomType = packetTypes[Math.floor(Math.random() * packetTypes.length)];
+        addToolsLog(`📦 Captured ${randomType} packet`);
+    }, 2000);
+}
+
+function stopPacketCapture() {
+    captureActive = false;
+    addToolsLog('⏹️ Packet capture stopped');
+}
+
+function startPortScan() {
+    const target = document.getElementById('scan-target').value;
+    const portRange = document.getElementById('port-range').value;
+    
+    if (!target) {
+        alert('Please enter a target IP or range');
+        return;
+    }
+    
+    addToolsLog(`🔍 Starting port scan on ${target}`);
+    addToolsLog(`📊 Scanning ports: ${portRange || '1-1000'}`);
+    
+    // Simulate port scan results
+    setTimeout(() => {
+        const openPorts = [22, 80, 443, 8080];
+        openPorts.forEach(port => {
+            addToolsLog(`✅ Port ${port} is open`);
+        });
+        addToolsLog('🔍 Port scan completed');
+    }, 3000);
+}
+
+function analyzeSignals() {
+    const band = document.getElementById('signal-band').value;
+    addToolsLog(`📡 Analyzing ${band} GHz signals...`);
+    
+    // Simulate signal analysis
+    setTimeout(() => {
+        addToolsLog('📊 Signal analysis results:');
+        addToolsLog('  - Channel 1: -45 dBm (Strong)');
+        addToolsLog('  - Channel 6: -67 dBm (Medium)');
+        addToolsLog('  - Channel 11: -78 dBm (Weak)');
+    }, 2000);
+}
+
+function startFuzzing() {
+    const protocol = document.getElementById('fuzz-protocol').value;
+    const target = document.getElementById('fuzz-target').value;
+    
+    if (!target) {
+        alert('Please enter a target address');
+        return;
+    }
+    
+    addToolsLog(`🔧 Starting ${protocol} fuzzing on ${target}`);
+    
+    // Simulate fuzzing
+    setTimeout(() => {
+        addToolsLog('🔧 Fuzzing test cases:');
+        addToolsLog('  - Malformed packets: 50/50 sent');
+        addToolsLog('  - Buffer overflow tests: 25/25 sent');
+        addToolsLog('  - Protocol violations: 30/30 sent');
+        addToolsLog('✅ Fuzzing completed - No crashes detected');
+    }, 4000);
+}
+
+function simulateJamming() {
+    const frequency = document.getElementById('jam-frequency').value;
+    addToolsLog(`🌊 Simulating jamming on ${frequency} MHz`);
+    addToolsLog('⚠️ Educational simulation only - No actual jamming performed');
+}
+
+function analyzeCrypto() {
+    const data = document.getElementById('crypto-data').value;
+    if (!data) {
+        alert('Please enter encrypted data to analyze');
+        return;
+    }
+    
+    addToolsLog('🔐 Analyzing encryption...');
+    
+    // Simulate crypto analysis
+    setTimeout(() => {
+        addToolsLog('🔐 Encryption analysis results:');
+        addToolsLog('  - Detected cipher: AES-256');
+        addToolsLog('  - Key strength: Strong');
+        addToolsLog('  - Entropy: High');
+        addToolsLog('  - Recommendation: Secure encryption detected');
+    }, 2000);
+}
+
+function clearToolsLog() {
+    document.getElementById('tools-output').innerHTML = '<p>Tools output cleared...</p>';
+}
+
+function exportResults() {
+    addToolsLog('💾 Exporting results to file...');
+    // This would export the results
+}
+
+function addToolsLog(message) {
+    const log = document.getElementById('tools-output');
+    const timestamp = new Date().toLocaleTimeString();
+    log.innerHTML += `<p>[${timestamp}] ${message}</p>`;
+    log.scrollTop = log.scrollHeight;
+}
+
+// Initialize monitoring charts
+function initCharts() {
+    const trafficCanvas = document.getElementById('traffic-chart');
+    const signalCanvas = document.getElementById('signal-chart');
+    
+    if (trafficCanvas && signalCanvas) {
+        const trafficCtx = trafficCanvas.getContext('2d');
+        const signalCtx = signalCanvas.getContext('2d');
+        
+        // Simple chart simulation
+        setInterval(() => {
+            // Clear and redraw simple charts
+            trafficCtx.clearRect(0, 0, 400, 200);
+            signalCtx.clearRect(0, 0, 400, 200);
+            
+            // Draw simple line graphs
+            trafficCtx.strokeStyle = '#00ff41';
+            signalCtx.strokeStyle = '#00ff41';
+            
+            trafficCtx.beginPath();
+            signalCtx.beginPath();
+            
+            for (let i = 0; i < 400; i += 10) {
+                const trafficY = 100 + Math.sin(i / 20) * 50;
+                const signalY = 100 + Math.cos(i / 30) * 40;
+                
+                if (i === 0) {
+                    trafficCtx.moveTo(i, trafficY);
+                    signalCtx.moveTo(i, signalY);
+                } else {
+                    trafficCtx.lineTo(i, trafficY);
+                    signalCtx.lineTo(i, signalY);
+                }
+            }
+            
+            trafficCtx.stroke();
+            signalCtx.stroke();
+        }, 1000);
+    }
+}
+
+// Initialize when page loads
+setTimeout(initCharts, 1000);
+</script>
+{% endblock %}

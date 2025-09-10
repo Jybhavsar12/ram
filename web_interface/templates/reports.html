@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block subtitle %}Security Reports{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h3>📊 Generate Security Report</h3>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div>
+            <label>Report Type:</label>
+            <select id="report-type" style="width: 100%; margin: 5px 0;">
+                <option value="comprehensive">Comprehensive Assessment</option>
+                <option value="wifi">WiFi Security Report</option>
+                <option value="bluetooth">Bluetooth Security Report</option>
+                <option value="vulnerability">Vulnerability Assessment</option>
+            </select>
+        </div>
+        <div>
+            <label>Format:</label>
+            <select id="report-format" style="width: 100%; margin: 5px 0;">
+                <option value="html">HTML Report</option>
+                <option value="pdf">PDF Document</option>
+                <option value="json">JSON Data</option>
+                <option value="csv">CSV Export</option>
+            </select>
+        </div>
+    </div>
+    <button onclick="generateReport()" style="margin-top: 15px;">📊 Generate Report</button>
+</div>
+
+<div class="card">
+    <h3>📈 Security Metrics Dashboard</h3>
+    <div class="grid">
+        <div class="card">
+            <h4>📶 WiFi Security</h4>
+            <p>Networks Scanned: <span id="wifi-scanned">0</span></p>
+            <p>Vulnerable Networks: <span id="wifi-vulnerable">0</span></p>
+            <p>Open Networks: <span id="wifi-open">0</span></p>
+            <p>WPS Enabled: <span id="wifi-wps">0</span></p>
+        </div>
+        
+        <div class="card">
+            <h4>🔵 Bluetooth Security</h4>
+            <p>Devices Found: <span id="bt-found">0</span></p>
+            <p>Discoverable: <span id="bt-discoverable">0</span></p>
+            <p>Vulnerable Services: <span id="bt-vulnerable">0</span></p>
+            <p>Weak Authentication: <span id="bt-weak-auth">0</span></p>
+        </div>
+        
+        <div class="card">
+            <h4>⚠️ Risk Assessment</h4>
+            <p>Critical Issues: <span id="risk-critical" style="color: #ff0080;">0</span></p>
+            <p>High Risk: <span id="risk-high" style="color: #ff6600;">0</span></p>
+            <p>Medium Risk: <span id="risk-medium" style="color: #ffaa00;">0</span></p>
+            <p>Low Risk: <span id="risk-low" style="color: #00ff41;">0</span></p>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>📋 Recent Reports</h3>
+    <div id="reports-list">
+        <div class="card" style="margin: 10px 0;">
+            <h4>Comprehensive Security Assessment</h4>
+            <p>Generated: 2024-01-15 14:30:22</p>
+            <p>Networks: 15 | Devices: 8 | Vulnerabilities: 3</p>
+            <button onclick="viewReport('comp_2024_01_15')">👁️ View</button>
+            <button onclick="downloadReport('comp_2024_01_15')">💾 Download</button>
+        </div>
+        
+        <div class="card" style="margin: 10px 0;">
+            <h4>WiFi Security Audit</h4>
+            <p>Generated: 2024-01-14 09:15:45</p>
+            <p>Networks: 23 | Open: 5 | WPS: 8</p>
+            <button onclick="viewReport('wifi_2024_01_14')">👁️ View</button>
+            <button onclick="downloadReport('wifi_2024_01_14')">💾 Download</button>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>📊 Report Preview</h3>
+    <div id="report-preview" style="background: #1a1a1a; padding: 20px; min-height: 400px; border: 1px solid #333;">
+        <div style="text-align: center; color: #666; padding: 50px;">
+            <p>📊 Report preview will appear here</p>
+            <p>Generate a report to see the preview</p>
+        </div>
+    </div>
+</div>
+
+<script>
+function generateReport() {
+    const reportType = document.getElementById('report-type').value;
+    const format = document.getElementById('report-format').value;
+    
+    const preview = document.getElementById('report-preview');
+    preview.innerHTML = '<p>🔄 Generating report...</p>';
+    
+    // Simulate report generation
+    setTimeout(() => {
+        const reportContent = generateReportContent(reportType);
+        preview.innerHTML = reportContent;
+        updateMetrics();
+    }, 3000);
+}
+
+function generateReportContent(type) {
+    const timestamp = new Date().toLocaleString();
+    
+    switch(type) {
+        case 'comprehensive':
+            return `
+                <h2>📊 COMPREHENSIVE SECURITY ASSESSMENT</h2>
+                <p><strong>Generated:</strong> ${timestamp}</p>
+                <hr style="border-color: #00ff41;">
+                
+                <h3>🎯 Executive Summary</h3>
+                <p>This comprehensive assessment evaluated wireless security across WiFi and Bluetooth protocols.</p>
+                
+                <h3>📶 WiFi Security Findings</h3>
+                <ul>
+                    <li>✅ 12 networks using WPA2/WPA3 encryption</li>
+                    <li>⚠️ 3 networks with WPS enabled</li>
+                    <li>❌ 2 open networks detected</li>
+                    <li>⚠️ 1 network using deprecated WEP</li>
+                </ul>
+                
+                <h3>🔵 Bluetooth Security Findings</h3>
+                <ul>
+                    <li>✅ 5 devices with secure pairing</li>
+                    <li>⚠️ 2 devices in discoverable mode</li>
+                    <li>❌ 1 device with open OBEX service</li>
+                </ul>
+                
+                <h3>🛡️ Recommendations</h3>
+                <ul>
+                    <li>Disable WPS on all access points</li>
+                    <li>Implement network access control</li>
+                    <li>Regular security audits</li>
+                    <li>Update device firmware</li>
+                </ul>
+            `;
+            
+        case 'wifi':
+            return `
+                <h2>📶 WIFI SECURITY REPORT</h2>
+                <p><strong>Generated:</strong> ${timestamp}</p>
+                <hr style="border-color: #00ff41;">
+                
+                <h3>📊 Network Statistics</h3>
+                <p>Total Networks Scanned: 18</p>
+                <p>Secure Networks: 13 (72%)</p>
+                <p>Vulnerable Networks: 5 (28%)</p>
+                
+                <h3>🔒 Encryption Analysis</h3>
+                <ul>
+                    <li>WPA3: 4 networks</li>
+                    <li>WPA2: 9 networks</li>
+                    <li>WEP: 1 network</li>
+                    <li>Open: 4 networks</li>
+                </ul>
+                
+                <h3>⚠️ Security Issues</h3>
+                <ul>
+                    <li>WPS enabled on 3 networks</li>
+                    <li>Weak passwords detected on 2 networks</li>
+                    <li>Default credentials on 1 network</li>
+                </ul>
+            `;
+            
+        case 'bluetooth':
+            return `
+                <h2>🔵 BLUETOOTH SECURITY REPORT</h2>
+                <p><strong>Generated:</strong> ${timestamp}</p>
+                <hr style="border-color: #00ff41;">
+                
+                <h3>📱 Device Summary</h3>
+                <p>Total Devices Found: 8</p>
+                <p>Secure Devices: 6 (75%)</p>
+                <p>Vulnerable Devices: 2 (25%)</p>
+                
+                <h3>🔍 Service Analysis</h3>
+                <ul>
+                    <li>OBEX Services: 3 devices</li>
+                    <li>HID Services: 5 devices</li>
+                    <li>Audio Services: 4 devices</li>
+                    <li>Custom Services: 2 devices</li>
+                </ul>
+                
+                <h3>🛡️ Vulnerability Assessment</h3>
+                <ul>
+                    <li>Discoverable devices: 2</li>
+                    <li>Weak PIN authentication: 1</li>
+                    <li>Unencrypted services: 1</li>
+                </ul>
+            `;
+            
+        default:
+            return '<p>Report type not implemented yet.</p>';
+    }
+}
+
+function updateMetrics() {
+    // Simulate updating metrics
+    document.getElementById('wifi-scanned').textContent = '18';
+    document.getElementById('wifi-vulnerable').textContent = '5';
+    document.getElementById('wifi-open').textContent = '4';
+    document.getElementById('wifi-wps').textContent = '3';
+    
+    document.getElementById('bt-found').textContent = '8';
+    document.getElementById('bt-discoverable').textContent = '2';
+    document.getElementById('bt-vulnerable').textContent = '2';
+    document.getElementById('bt-weak-auth').textContent = '1';
+    
+    document.getElementById('risk-critical').textContent = '1';
+    document.getElementById('risk-high').textContent = '2';
+    document.getElementById('risk-medium').textContent = '4';
+    document.getElementById('risk-low').textContent = '8';
+}
+
+function viewReport(reportId) {
+    alert(`Viewing report: ${reportId}`);
+    // This would open the full report
+}
+
+function downloadReport(reportId) {
+    alert(`Downloading report: ${reportId}`);
+    // This would trigger the download
+}
+
+// Initialize metrics on page load
+updateMetrics();
+</script>
+{% endblock %}

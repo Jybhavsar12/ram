@@ -1,0 +1,23 @@
+# Core networking
+scapy==2.5.0
+python-nmap==0.7.1
+netaddr==0.10.1
+
+# Web interface
+flask==2.3.3
+flask-socketio==5.3.6
+
+# BLE support (cross-platform)
+bleak==0.21.1
+
+# Data processing
+matplotlib==3.7.2
+seaborn==0.12.2
+pandas==2.0.3
+numpy==1.24.3
+
+# WiFi (Linux only)
+pywifi==1.1.12; sys_platform == "linux"
+
+# Classic Bluetooth (Linux only - skip on macOS due to compilation issues)
+pybluez==0.23; sys_platform == "linux"
